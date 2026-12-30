@@ -9,42 +9,123 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CardPulse">
     <title>CardPulse — Credit Card Tracker</title>
+
     <!-- Custom CardPulse SVG App Icon & Dynamic Manifest -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='url(%23g)'/%3E%3Crect x='34' y='58' width='124' height='76' rx='14' fill='none' stroke='%23ffffff' stroke-width='10'/%3E%3Cline x1='34' y1='84' x2='158' y2='84' stroke='%23ffffff' stroke-width='10'/%3E%3Crect x='54' y='104' width='28' height='12' rx='4' fill='%23ffffff'/%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='url(%23g)'/%3E%3Crect x='34' y='58' width='124' height='76' rx='14' fill='none' stroke='%23ffffff' stroke-width='10'/%3E%3Cline x1='34' y1='84' x2='158' y2='84' stroke='%23ffffff' stroke-width='10'/%3E%3Crect x='54' y='104' width='28' height='12' rx='4' fill='%23ffffff'/%3E%3C/svg%3E">
     <link rel="manifest" id="pwaManifest">
-    <!-- Tailwind CSS -->
+
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & JetBrains Mono for card numbers -->
+    <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
+    <!-- Lucide Icons CDN -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        slate: {
-                            850: '#151e2e',
-                            950: '#0a0f1c',
+        if (window.tailwind) {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                        },
+                        colors: {
+                            slate: {
+                                850: '#151e2e',
+                                950: '#0a0f1c',
+                            }
                         }
                     }
                 }
-            }
+            };
         }
     </script>
+
+    <!-- Embedded Fallback CSS so core layout & cards look sharp even if CDNs fail / offline -->
     <style>
-        /* Custom subtle animations and scrollbar */
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; }
         body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background-color: #f4f6f9;
             color: #0f172a;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
+        button, select, input, textarea { font-family: inherit; }
+        button { cursor: pointer; }
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .items-end { align-items: flex-end; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .justify-end { justify-content: flex-end; }
+        .grid { display: grid; }
+        .w-full { width: 100%; }
+        .bg-white { background-color: #ffffff; }
+        .bg-slate-50 { background-color: #f8fafc; }
+        .bg-slate-100 { background-color: #f1f5f9; }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-indigo-50 { background-color: #eef2ff; }
+        .bg-indigo-600 { background-color: #4f46e5; }
+        .bg-emerald-50 { background-color: #ecfdf5; }
+        .bg-emerald-500 { background-color: #10b981; }
+        .bg-emerald-600 { background-color: #059669; }
+        .bg-violet-50 { background-color: #f5f3ff; }
+        .bg-violet-600 { background-color: #7c3aed; }
+        .bg-amber-50 { background-color: #fffbeb; }
+        .bg-amber-500 { background-color: #f59e0b; }
+        .bg-rose-50 { background-color: #fff1f2; }
+        .bg-rose-500 { background-color: #f43f5e; }
+        .bg-rose-600 { background-color: #e11d48; }
+        .text-white { color: #ffffff; }
+        .text-slate-500 { color: #64748b; }
+        .text-slate-600 { color: #475569; }
+        .text-slate-700 { color: #334155; }
+        .text-slate-900 { color: #0f172a; }
+        .text-indigo-600 { color: #4f46e5; }
+        .text-indigo-700 { color: #4338ca; }
+        .text-emerald-600 { color: #059669; }
+        .text-emerald-700 { color: #047857; }
+        .text-violet-600 { color: #7c3aed; }
+        .text-violet-700 { color: #6d28d9; }
+        .text-amber-600 { color: #d97706; }
+        .text-rose-600 { color: #e11d48; }
+        .text-rose-700 { color: #be123c; }
+        .border { border: 1px solid #e2e8f0; }
+        .border-b { border-bottom: 1px solid #e2e8f0; }
+        .border-t { border-top: 1px solid #e2e8f0; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-full { border-radius: 9999px; }
+        .shadow-sm { box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.12), 0 4px 6px -4px rgba(15, 23, 42, 0.08); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); }
+        .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .font-semibold { font-weight: 600; }
+
+        /* Virtual card gradients fallback */
+        .from-slate-900 { background-image: linear-gradient(135deg, #0f172a, #1e293b, #020617); }
+        .from-indigo-600 { background-image: linear-gradient(135deg, #4f46e5, #4338ca, #312e81); }
+        .from-emerald-600 { background-image: linear-gradient(135deg, #059669, #0f766e, #0f172a); }
+        .from-rose-600 { background-image: linear-gradient(135deg, #e11d48, #b91c1c, #0f172a); }
+        .from-amber-600 { background-image: linear-gradient(135deg, #d97706, #a16207, #1c1917); }
+        .from-sky-500 { background-image: linear-gradient(135deg, #0ea5e9, #1d4ed8, #1e1b4b); }
+
+        /* Core polish & animations */
         .card-shine {
             background: linear-gradient(125deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.03) 40%, rgba(255,255,255,0) 60%);
         }
@@ -56,9 +137,31 @@
             box-shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.22);
         }
         .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.52);
             backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
         }
-        /* Hide scrollbar on horizontal scrolls if any */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+        main {
+            width: 100%;
+            max-width: 80rem;
+            margin: 0 auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 0.85rem 1.25rem;
+        }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
@@ -67,20 +170,20 @@
 
     <!-- Top Navigation Bar -->
     <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <!-- Brand -->
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+            <div class="flex items-center gap-2.5 shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20" style="width:36px;height:36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);">
                     <i data-lucide="credit-card" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg font-bold tracking-tight text-slate-900 leading-none">CardPulse</h1>
-                    <p class="text-[11px] font-medium text-slate-500 mt-0.5 hidden sm:block">Smart Credit Tracker</p>
+                    <h1 class="text-lg font-bold tracking-tight text-slate-900 leading-none" style="margin:0;">CardPulse</h1>
+                    <p class="text-[11px] font-medium text-slate-500 mt-0.5 hidden sm:block" style="margin:2px 0 0;">Smart Credit Tracker</p>
                 </div>
             </div>
 
             <!-- Right Controls -->
-            <div class="flex items-center gap-2 sm:gap-3">
+            <div class="flex items-center gap-2 sm:gap-2.5">
                 <!-- Currency Selector -->
                 <div class="relative flex items-center">
                     <select id="currencySelect" onchange="handleCurrencyChange(this.value)" class="appearance-none bg-slate-100 hover:bg-slate-200/70 text-slate-800 text-xs sm:text-sm font-semibold py-2 pl-3 pr-8 rounded-xl border border-slate-200/80 cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
@@ -92,32 +195,32 @@
                     <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 absolute right-2.5 pointer-events-none"></i>
                 </div>
 
-                <!-- Clear Sample Data Button (shown when sample data exists or anytime) -->
-                <button id="clearSampleBtn" onclick="openConfirmModal('clearSample')" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 px-3 py-2 rounded-xl border border-rose-200/70 transition">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                    <span>Clear Data</span>
-                </button>
-
                 <!-- Export / Import Backup Controls -->
-                <button onclick="exportBackupJSON()" title="Export Backup (JSON)" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 px-3 py-2 rounded-xl border border-slate-200/80 transition">
+                <button type="button" onclick="exportBackupJSON()" title="Export Backup (JSON)" class="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 px-3 py-2 rounded-xl border border-slate-200/80 transition">
                     <i data-lucide="download" class="w-3.5 h-3.5"></i>
                     <span>Export</span>
                 </button>
-                <button onclick="triggerImportBackup()" title="Import Backup (JSON)" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 px-3 py-2 rounded-xl border border-slate-200/80 transition">
+                <button type="button" onclick="triggerImportBackup()" title="Import Backup (JSON)" class="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 px-3 py-2 rounded-xl border border-slate-200/80 transition">
                     <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                     <span>Import</span>
                 </button>
                 <input type="file" id="importBackupInput" accept=".json,application/json" onchange="handleImportBackup(event)" class="hidden">
 
+                <!-- Clear Data Button -->
+                <button type="button" id="clearSampleBtn" onclick="openConfirmModal('clearSample')" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 px-3 py-2 rounded-xl border border-rose-200/70 transition">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    <span>Clear Data</span>
+                </button>
+
                 <!-- Gmail Sync / Import Button -->
-                <button onclick="openGmailModal()" class="inline-flex items-center gap-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl border border-indigo-200/80 transition active:scale-95">
+                <button type="button" onclick="openGmailModal()" class="inline-flex items-center gap-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl border border-indigo-200/80 transition active:scale-95">
                     <i data-lucide="mail" class="w-4 h-4"></i>
                     <span class="hidden sm:inline">Sync from Gmail</span>
                     <span class="sm:hidden">Gmail</span>
                 </button>
 
                 <!-- Primary Add Card CTA -->
-                <button onclick="openCardModal()" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2 rounded-xl shadow-sm transition active:scale-95">
+                <button type="button" onclick="openCardModal()" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2 rounded-xl shadow-sm transition active:scale-95">
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     <span>Add Card</span>
                 </button>
@@ -130,18 +233,18 @@
 
         <!-- 1. Summary Dashboard -->
         <section aria-label="Summary Dashboard">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
                 <!-- Total Credit Limit -->
                 <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Credit Limit</span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Limit</span>
                         <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
                             <i data-lucide="shield-check" class="w-4 h-4"></i>
                         </div>
                     </div>
                     <div class="mt-3">
-                        <p id="summaryLimit" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">₹0</p>
-                        <p id="summaryCardCount" class="text-xs font-medium text-slate-500 mt-1">Across 0 active cards</p>
+                        <p id="summaryLimit" class="text-2xl font-extrabold text-slate-900 tracking-tight" style="margin:0;">₹0</p>
+                        <p id="summaryCardCount" class="text-xs font-medium text-slate-500 mt-1" style="margin:4px 0 0;">Across 0 active cards</p>
                     </div>
                 </div>
 
@@ -154,20 +257,20 @@
                         </div>
                     </div>
                     <div class="mt-3">
-                        <p id="summaryBalance" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">₹0</p>
-                        <p id="summaryAvailable" class="text-xs font-medium text-emerald-600 mt-1">Available: ₹0</p>
+                        <p id="summaryBalance" class="text-2xl font-extrabold text-slate-900 tracking-tight" style="margin:0;">₹0</p>
+                        <p id="summaryAvailable" class="text-xs font-medium text-emerald-600 mt-1" style="margin:4px 0 0;">Available: ₹0</p>
                     </div>
                 </div>
 
                 <!-- Overall Credit Utilization -->
                 <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Credit Utilization</span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Utilization</span>
                         <span id="utilizationBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Healthy</span>
                     </div>
                     <div class="mt-3">
                         <div class="flex items-baseline gap-2">
-                            <p id="summaryUtilization" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">0%</p>
+                            <p id="summaryUtilization" class="text-2xl font-extrabold text-slate-900 tracking-tight" style="margin:0;">0%</p>
                             <span class="text-xs text-slate-500">used</span>
                         </div>
                         <div class="w-full h-2.5 bg-slate-100 rounded-full mt-2.5 overflow-hidden">
@@ -179,26 +282,40 @@
                 <!-- Upcoming Bills Due -->
                 <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Upcoming Bills Due</span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Upcoming Due</span>
                         <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
                             <i data-lucide="calendar-clock" class="w-4 h-4"></i>
                         </div>
                     </div>
                     <div class="mt-3">
-                        <p id="summaryUpcoming" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">₹0</p>
-                        <p id="summaryNextDue" class="text-xs font-medium text-slate-500 mt-1">No upcoming bills</p>
+                        <p id="summaryUpcoming" class="text-2xl font-extrabold text-slate-900 tracking-tight" style="margin:0;">₹0</p>
+                        <p id="summaryNextDue" class="text-xs font-medium text-slate-500 mt-1" style="margin:4px 0 0;">All bills paid up!</p>
+                    </div>
+                </div>
+
+                <!-- Total Cashback Earned -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Cashback Earned</span>
+                        <div class="w-8 h-8 rounded-lg bg-violet-50 text-violet-600 flex items-center justify-center">
+                            <i data-lucide="gift" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <p id="summaryCashback" class="text-2xl font-extrabold text-violet-700 tracking-tight" style="margin:0;">₹0</p>
+                        <p class="text-xs font-medium text-slate-500 mt-1" style="margin:4px 0 0;">Total rewards saved</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Upcoming Bills Sorted Summary Widget -->
+            <!-- Upcoming Bills Schedule Widget (zero-balance cards hidden) -->
             <div id="upcomingBillsWidget" class="mt-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5">
-                <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
                     <div class="flex items-center gap-2">
                         <i data-lucide="bell-ring" class="w-4 h-4 text-indigo-600"></i>
-                        <h2 class="text-xs sm:text-sm font-bold text-slate-900">Upcoming Bills Schedule</h2>
+                        <h2 class="text-xs sm:text-sm font-bold text-slate-900" style="margin:0;">Upcoming Bills Schedule</h2>
                     </div>
-                    <span class="text-[11px] font-medium text-slate-500">Sorted by next payment due date</span>
+                    <span class="text-[11px] font-medium text-slate-500">Sorted by next due date (zero-balance cards hidden)</span>
                 </div>
                 <div id="upcomingBillsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     <!-- Populated via JS -->
@@ -206,21 +323,25 @@
             </div>
         </section>
 
-        <!-- 2. Credit Cards Grid/List Section -->
+        <!-- 2. Credit Cards Grid Section -->
         <section aria-label="My Credit Cards" class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">Your Cards</h2>
-                    <p class="text-xs sm:text-sm text-slate-500">Manage limits, monitor due dates, and log quick expenses or payments.</p>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900" style="margin:0;">Your Cards</h2>
+                    <p class="text-xs sm:text-sm text-slate-500" style="margin:2px 0 0;">Manage limits, monitor due dates, track cashback, and log expenses or payments.</p>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="openTxnModal('expense')" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 px-3 py-2 rounded-xl shadow-sm transition">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="openTxnModal('expense')" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 px-3 py-2 rounded-xl shadow-sm transition">
                         <i data-lucide="minus-circle" class="w-3.5 h-3.5 text-rose-500"></i>
                         <span>Add Expense</span>
                     </button>
-                    <button onclick="openTxnModal('payment')" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 px-3 py-2 rounded-xl shadow-sm transition">
+                    <button type="button" onclick="openTxnModal('payment')" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 px-3 py-2 rounded-xl shadow-sm transition">
                         <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i>
                         <span>Record Payment</span>
+                    </button>
+                    <button type="button" onclick="openTxnModal('cashback')" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200/80 px-3 py-2 rounded-xl shadow-sm transition">
+                        <i data-lucide="gift" class="w-3.5 h-3.5 text-violet-600"></i>
+                        <span>+ Cashback</span>
                     </button>
                 </div>
             </div>
@@ -237,12 +358,12 @@
                 </div>
                 <h3 class="text-base font-bold text-slate-900">No credit cards added yet</h3>
                 <p class="text-sm text-slate-500 mt-1 max-w-sm mx-auto">Add your first credit card (like HDFC Regalia, SBI Cashback, or ICICI Amazon Pay) to start tracking your limits and due dates.</p>
-                <div class="mt-5 flex items-center justify-center gap-3">
-                    <button onclick="openCardModal()" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-xl transition">
+                <div class="mt-5 flex items-center justify-center gap-3 flex-wrap">
+                    <button type="button" onclick="openCardModal()" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-xl transition">
                         <i data-lucide="plus" class="w-4 h-4"></i>
                         <span>Add Your First Card</span>
                     </button>
-                    <button onclick="restoreSampleData()" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold px-4 py-2 rounded-xl transition">
+                    <button type="button" onclick="restoreSampleData()" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold px-4 py-2 rounded-xl transition">
                         <span>Load Sample Data</span>
                     </button>
                 </div>
@@ -253,8 +374,8 @@
         <section aria-label="Transactions and Payment Log" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
             <div class="p-5 sm:p-6 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h2 class="text-lg font-bold text-slate-900">Transactions &amp; Payment Log</h2>
-                    <p class="text-xs sm:text-sm text-slate-500">Every expense or payment automatically updates your card balance and utilization.</p>
+                    <h2 class="text-lg font-bold text-slate-900" style="margin:0;">Transactions &amp; Payment Log</h2>
+                    <p class="text-xs sm:text-sm text-slate-500" style="margin:2px 0 0;">Every expense or payment automatically updates your card balance. Cashback records are tracked separately.</p>
                 </div>
                 <!-- Filters -->
                 <div class="flex flex-wrap items-center gap-2">
@@ -265,6 +386,7 @@
                         <option value="all">All Types</option>
                         <option value="expense">Expenses</option>
                         <option value="payment">Payments</option>
+                        <option value="cashback">Cashback</option>
                     </select>
                 </div>
             </div>
@@ -286,19 +408,27 @@
                         <!-- Populated dynamically via JS -->
                     </tbody>
                 </table>
+            </div>
+
+            <!-- Empty State for Transactions -->
+            <div id="txnsEmptyState" class="hidden p-10 text-center">
+                <p class="text-sm font-medium text-slate-500">No transactions recorded matching your filter.</p>
+            </div>
+        </section>
+
         <!-- Mobile Backup & Clear Data Buttons -->
-        <div class="sm:hidden flex flex-wrap items-center justify-center gap-2 pb-4">
-            <button onclick="exportBackupJSON()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm">
+        <div class="md:hidden flex flex-wrap items-center justify-center gap-2 pb-4">
+            <button type="button" onclick="exportBackupJSON()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
                 <span>Export Backup</span>
             </button>
-            <button onclick="triggerImportBackup()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm">
+            <button type="button" onclick="triggerImportBackup()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm">
                 <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                 <span>Import Backup</span>
             </button>
-            <button onclick="openConfirmModal('clearSample')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 bg-rose-50 px-4 py-2.5 rounded-xl border border-rose-200">
+            <button type="button" onclick="openConfirmModal('clearSample')" class="sm:hidden inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 bg-rose-50 px-4 py-2.5 rounded-xl border border-rose-200">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                <span>Clear All / Sample Data</span>
+                <span>Clear All Data</span>
             </button>
         </div>
     </main>
@@ -306,19 +436,19 @@
     <!-- Footer -->
     <footer class="border-t border-slate-200/80 bg-white py-5 mt-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <p>CardPulse — All data is stored locally in your browser via <span class="font-semibold text-slate-700">LocalStorage</span>.</p>
-            <p>Designed for Indian Credit Cards (HDFC, SBI, ICICI, Axis, RuPay &amp; more)</p>
+            <p style="margin:0;">CardPulse — All data is stored locally in your browser via <span class="font-semibold text-slate-700">LocalStorage</span>.</p>
+            <p style="margin:0;">Designed for Indian Credit Cards (HDFC, SBI, ICICI, Axis, RuPay &amp; more)</p>
         </div>
     </footer>
 
     <!-- ================= MODALS ================= -->
 
     <!-- Add / Edit Credit Card Modal -->
-    <div id="cardModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 modal-backdrop">
-        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+    <div id="cardModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden">
             <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-                <h3 id="cardModalTitle" class="text-lg font-bold text-slate-900">Add Credit Card</h3>
-                <button onclick="closeCardModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+                <h3 id="cardModalTitle" class="text-lg font-bold text-slate-900" style="margin:0;">Add Credit Card</h3>
+                <button type="button" onclick="closeCardModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -352,6 +482,11 @@
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Current Balance (<span class="currency-symbol">₹</span>)</label>
                         <input type="number" id="cardBalance" required min="0" step="0.01" placeholder="0" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                     </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Base Cashback Earned (<span class="currency-symbol">₹</span>)</label>
+                        <input type="number" id="cardCashback" min="0" step="0.01" placeholder="0" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <p class="text-[11px] text-slate-500 mt-1">Individual cashback records logged from the tracker are automatically added on top of this.</p>
+                    </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Statement Day (1-31)</label>
                         <input type="number" id="cardStatementDay" required min="1" max="31" placeholder="15" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
@@ -369,9 +504,7 @@
                 <!-- Card Theme Color Picker -->
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-2">Card Theme</label>
-                    <div id="themePicker" class="flex flex-wrap gap-2.5">
-                        <!-- Rendered via JS -->
-                    </div>
+                    <div id="themePicker" class="flex flex-wrap gap-2.5"></div>
                     <input type="hidden" id="cardTheme" value="obsidian">
                 </div>
 
@@ -383,40 +516,39 @@
         </div>
     </div>
 
-    <!-- Add Expense / Record Payment Modal -->
-    <div id="txnModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 modal-backdrop">
+    <!-- Add / Edit Expense, Record Payment & Cashback Modal -->
+    <div id="txnModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
             <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-                <h3 id="txnModalTitle" class="text-lg font-bold text-slate-900">Add Expense</h3>
-                <button onclick="closeTxnModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+                <h3 id="txnModalTitle" class="text-lg font-bold text-slate-900" style="margin:0;">Add Expense</h3>
+                <button type="button" onclick="closeTxnModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
             <form id="txnForm" onsubmit="saveTxn(event)" class="p-6 space-y-4">
                 <input type="hidden" id="txnEditId" value="">
-                <!-- Toggle Expense vs Payment -->
-                <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-xl">
+                <!-- 3-Way Toggle: Expense vs Payment vs Cashback -->
+                <div class="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-xl">
                     <button type="button" id="btnTypeExpense" onclick="setTxnType('expense')" class="py-2 text-xs font-bold rounded-lg transition bg-white text-rose-600 shadow-sm">Expense / Spend</button>
                     <button type="button" id="btnTypePayment" onclick="setTxnType('payment')" class="py-2 text-xs font-bold rounded-lg transition text-slate-600">Bill Payment</button>
+                    <button type="button" id="btnTypeCashback" onclick="setTxnType('cashback')" class="py-2 text-xs font-bold rounded-lg transition text-slate-600">Cashback</button>
                 </div>
                 <input type="hidden" id="txnType" value="expense">
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Select Card</label>
-                    <select id="txnCardId" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <!-- Populated via JS -->
-                    </select>
+                    <select id="txnCardId" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Description</label>
-                    <input type="text" id="txnDesc" required placeholder="e.g., Swiggy Dinner, Amazon Order, Bill Payment" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <input type="text" id="txnDesc" required placeholder="e.g., Swiggy Dinner, Amazon Cashback, Bill Payment" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Amount (<span class="currency-symbol">₹</span>)</label>
-                        <input type="number" id="txnAmount" required min="1" step="0.01" placeholder="1500" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <input type="number" id="txnAmount" required min="0.01" step="0.01" placeholder="1500" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Date</label>
@@ -424,16 +556,13 @@
                     </div>
                 </div>
 
-                <div id="categoryWrapper">
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
-                    <select id="txnCategory" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <option value="Dining">Dining &amp; Food</option>
-                        <option value="Shopping">Shopping</option>
-                        <option value="Travel">Travel &amp; Fuel</option>
-                        <option value="Utilities">Utilities &amp; Bills</option>
-                        <option value="Entertainment">Entertainment</option>
-                        <option value="Other">Other</option>
-                    </select>
+                <div id="categoryWrapper" class="space-y-2">
+                    <label class="block text-xs font-semibold text-slate-700">Category</label>
+                    <select id="txnCategory" onchange="handleCategorySelectChange(this.value)" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+                    <div id="customCategoryWrap" class="hidden flex items-center gap-2">
+                        <input type="text" id="customCategoryInput" placeholder="Enter new category (e.g., Subscriptions)" class="flex-1 px-3 py-2 text-xs rounded-xl border border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button type="button" onclick="addCustomCategory()" class="px-3 py-2 text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl transition">Add</button>
+                    </div>
                 </div>
 
                 <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-slate-100">
@@ -445,14 +574,14 @@
     </div>
 
     <!-- Quick Edit Bill & Due Date Modal -->
-    <div id="quickDateModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 modal-backdrop">
+    <div id="quickDateModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
                 <div>
-                    <h3 class="text-base font-bold text-slate-900">Edit Bill &amp; Due Date</h3>
-                    <p id="quickDateCardName" class="text-xs text-slate-500 mt-0.5"></p>
+                    <h3 class="text-base font-bold text-slate-900" style="margin:0;">Edit Bill &amp; Due Date</h3>
+                    <p id="quickDateCardName" class="text-xs text-slate-500 mt-0.5" style="margin:2px 0 0;"></p>
                 </div>
-                <button onclick="closeQuickDateModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+                <button type="button" onclick="closeQuickDateModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -480,7 +609,7 @@
     </div>
 
     <!-- Gmail Expense Importer / Sync Modal -->
-    <div id="gmailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 modal-backdrop">
+    <div id="gmailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
             <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-2.5">
@@ -488,19 +617,19 @@
                         <i data-lucide="mail" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="text-lg font-bold text-slate-900 leading-tight">Sync / Import from Gmail</h3>
-                        <p class="text-xs text-slate-500">Parse HDFC, ICICI, SBI, Axis, Kotak &amp; Amex alert emails</p>
+                        <h3 class="text-lg font-bold text-slate-900 leading-tight" style="margin:0;">Sync / Import from Gmail</h3>
+                        <p class="text-xs text-slate-500" style="margin:2px 0 0;">Parse HDFC, ICICI, SBI, Axis, Kotak &amp; Amex alert emails</p>
                     </div>
                 </div>
-                <button onclick="closeGmailModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+                <button type="button" onclick="closeGmailModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
             <!-- Tabs -->
             <div class="px-6 pt-3 border-b border-slate-100 flex gap-2 shrink-0 bg-slate-50/60">
-                <button id="gmailTabParser" onclick="switchGmailTab('parser')" class="px-4 py-2 text-xs font-bold border-b-2 border-indigo-600 text-indigo-700 transition">Email Alert Parser</button>
-                <button id="gmailTabOAuth" onclick="switchGmailTab('oauth')" class="px-4 py-2 text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">Gmail OAuth / Live Sync</button>
+                <button type="button" id="gmailTabParser" onclick="switchGmailTab('parser')" class="px-4 py-2 text-xs font-bold border-b-2 border-indigo-600 text-indigo-700 transition">Email Alert Parser</button>
+                <button type="button" id="gmailTabOAuth" onclick="switchGmailTab('oauth')" class="px-4 py-2 text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">Gmail OAuth / Live Sync</button>
             </div>
 
             <div class="p-6 overflow-y-auto space-y-5 flex-1">
@@ -552,12 +681,12 @@
 
                 <!-- Review & Edit Queue -->
                 <div class="pt-4 border-t border-slate-200 space-y-3">
-                    <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
                         <div>
-                            <h4 class="text-sm font-bold text-slate-900">Review &amp; Edit Queue (<span id="reviewQueueCount">0</span>)</h4>
-                            <p class="text-[11px] text-slate-500">Fix any mismatch before saving. Duplicate entries are highlighted.</p>
+                            <h4 class="text-sm font-bold text-slate-900" style="margin:0;">Review &amp; Edit Queue (<span id="reviewQueueCount">0</span>)</h4>
+                            <p class="text-[11px] text-slate-500" style="margin:2px 0 0;">Fix any mismatch before saving. Duplicate entries are highlighted.</p>
                         </div>
-                        <button id="saveQueueBtn" onclick="commitImportQueue()" class="hidden inline-flex items-center gap-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl shadow-sm transition">
+                        <button type="button" id="saveQueueBtn" onclick="commitImportQueue()" class="hidden inline-flex items-center gap-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl shadow-sm transition">
                             <i data-lucide="check-check" class="w-3.5 h-3.5"></i>
                             <span>Save All to Tracker</span>
                         </button>
@@ -572,34 +701,38 @@
         </div>
     </div>
 
-    <!-- Custom Confirmation Modal (No browser alert/confirm) -->
-    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 modal-backdrop">
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm p-6 text-center">
             <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 mx-auto flex items-center justify-center mb-3">
                 <i data-lucide="alert-triangle" class="w-6 h-6"></i>
             </div>
-            <h3 id="confirmTitle" class="text-lg font-bold text-slate-900">Are you sure?</h3>
+            <h3 id="confirmTitle" class="text-lg font-bold text-slate-900" style="margin:0;">Are you sure?</h3>
             <p id="confirmMessage" class="text-sm text-slate-500 mt-1.5">This action cannot be undone.</p>
             <div class="mt-6 flex items-center justify-center gap-3">
-                <button onclick="closeConfirmModal()" class="flex-1 px-4 py-2.5 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Cancel</button>
-                <button id="confirmActionBtn" class="flex-1 px-4 py-2.5 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl shadow-sm transition">Confirm</button>
+                <button type="button" onclick="closeConfirmModal()" class="flex-1 px-4 py-2.5 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Cancel</button>
+                <button type="button" id="confirmActionBtn" class="flex-1 px-4 py-2.5 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl shadow-sm transition">Confirm</button>
             </div>
         </div>
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-xl transition-all">
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-xl transition-all" style="position:fixed;bottom:20px;right:20px;">
         <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
         <span id="toastMsg">Saved!</span>
     </div>
 
     <!-- ================= APPLICATION LOGIC ================= -->
     <script>
-        // Storage Keys
+        // Exact LocalStorage Keys (preserves existing user data)
         const STORAGE_KEY_CARDS = 'cardpulse_cards_v1';
         const STORAGE_KEY_TXNS = 'cardpulse_txns_v1';
         const STORAGE_KEY_CURRENCY = 'cardpulse_currency_v1';
         const STORAGE_KEY_GMAIL_CLIENT = 'cardpulse_gmail_client_id_v1';
+        const STORAGE_KEY_CUSTOM_CATS = 'cardpulse_custom_categories_v1';
+
+        const DEFAULT_CATEGORIES = ['Dining', 'Shopping', 'Travel', 'Utilities', 'Entertainment', 'Other'];
+
         // Currency Configurations
         const CURRENCIES = {
             INR: { symbol: '₹', locale: 'en-IN' },
@@ -618,20 +751,29 @@
             ocean: { label: 'Ocean Blue', class: 'from-sky-500 via-blue-700 to-indigo-950', swatch: 'bg-blue-600' }
         };
 
+        // Safe Lucide icon renderer (never crashes if CDN is offline/blocked)
+        function safeIcons() {
+            if (window.lucide && typeof lucide.createIcons === 'function') {
+                lucide.createIcons();
+            }
+        }
+
         // App State
         let cards = [];
         let transactions = [];
+        let customCategories = [];
         let currency = 'INR';
         let pendingConfirmAction = null;
         let importQueue = [];
         let gmailClientId = '';
+
         function getTodayStr(offsetDays = 0) {
             const d = new Date();
             d.setDate(d.getDate() + offsetDays);
             return d.toISOString().split('T')[0];
         }
 
-        // Helper: Sample Data tailored for India
+        // Sample Data tailored for India
         function getSampleData() {
             const today = new Date();
             const dueIn5 = ((today.getDate() + 4) % 28) + 1;
@@ -645,6 +787,7 @@
                     network: 'Visa',
                     limit: 300000,
                     balance: 68450,
+                    cashback: 1850,
                     statementDay: 15,
                     dueDay: dueIn5,
                     theme: 'obsidian'
@@ -656,6 +799,7 @@
                     network: 'Mastercard',
                     limit: 150000,
                     balance: 54200,
+                    cashback: 3240,
                     statementDay: 2,
                     dueDay: dueIn18,
                     theme: 'indigo'
@@ -698,29 +842,52 @@
                     category: 'Bill Payment',
                     amount: 12000,
                     date: getTodayStr(-6)
+                },
+                {
+                    id: 'txn_5',
+                    cardId: 'card_sbi_2',
+                    type: 'cashback',
+                    description: '5% Online Spend Cashback',
+                    category: 'Cashback',
+                    amount: 950,
+                    date: getTodayStr(-3)
                 }
             ];
 
             return { sampleCards, sampleTxns };
         }
 
-        // Initialize App
+        function safeParseJSON(raw, fallback) {
+            try {
+                const parsed = JSON.parse(raw);
+                return parsed !== null && parsed !== undefined ? parsed : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
         function init() {
-            // Load currency
             const savedCurr = localStorage.getItem(STORAGE_KEY_CURRENCY);
             if (savedCurr && CURRENCIES[savedCurr]) {
                 currency = savedCurr;
                 document.getElementById('currencySelect').value = currency;
             }
 
-            // Load cards & txns from localStorage
             const savedCards = localStorage.getItem(STORAGE_KEY_CARDS);
             const savedTxns = localStorage.getItem(STORAGE_KEY_TXNS);
+            const savedCats = localStorage.getItem(STORAGE_KEY_CUSTOM_CATS);
             gmailClientId = localStorage.getItem(STORAGE_KEY_GMAIL_CLIENT) || '';
 
+            if (savedCats !== null) {
+                const parsedCats = safeParseJSON(savedCats, []);
+                customCategories = Array.isArray(parsedCats) ? parsedCats : [];
+            }
+
             if (savedCards !== null && savedTxns !== null) {
-                cards = JSON.parse(savedCards);
-                transactions = JSON.parse(savedTxns);
+                const parsedCards = safeParseJSON(savedCards, []);
+                const parsedTxns = safeParseJSON(savedTxns, []);
+                cards = Array.isArray(parsedCards) ? parsedCards : [];
+                transactions = Array.isArray(parsedTxns) ? parsedTxns : [];
             } else {
                 const { sampleCards, sampleTxns } = getSampleData();
                 cards = sampleCards;
@@ -729,6 +896,7 @@
             }
 
             renderThemePicker();
+            populateCategoryDropdown();
             updateCurrencySymbols();
             renderAll();
         }
@@ -737,6 +905,7 @@
             localStorage.setItem(STORAGE_KEY_CARDS, JSON.stringify(cards));
             localStorage.setItem(STORAGE_KEY_TXNS, JSON.stringify(transactions));
             localStorage.setItem(STORAGE_KEY_CURRENCY, currency);
+            localStorage.setItem(STORAGE_KEY_CUSTOM_CATS, JSON.stringify(customCategories));
         }
 
         function formatMoney(amount) {
@@ -762,7 +931,6 @@
             showToast(`Currency updated to ${newCurr}`);
         }
 
-        // Compute days until next due date (supports optional exactDueDate override)
         function getDaysUntilDue(dueDay, exactDueDate = null) {
             const today = new Date();
             today.setHours(0, 0, 0, 0);
@@ -780,8 +948,7 @@
             if (nextDue < today) {
                 nextDue = new Date(year, month + 1, dueDay);
             }
-            const diffTime = nextDue - today;
-            return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return Math.ceil((nextDue - today) / (1000 * 60 * 60 * 24));
         }
 
         function formatDueBadge(days) {
@@ -798,19 +965,30 @@
             return { bar: 'bg-emerald-500', badge: 'bg-emerald-100 text-emerald-700', label: 'Healthy' };
         }
 
-        // Render All UI Sections
+        // Sum individual cashback records for a card + any base cashback on the card
+        function getCardCashbackTotal(cardId) {
+            const card = cards.find(c => c.id === cardId);
+            const baseCashback = card ? Number(card.cashback || 0) : 0;
+            const txnCashback = transactions
+                .filter(t => t && t.type === 'cashback' && t.cardId === cardId)
+                .reduce((sum, t) => sum + Number(t.amount || 0), 0);
+            return Math.round((baseCashback + txnCashback) * 100) / 100;
+        }
+
         function renderAll() {
             renderSummary();
             renderCards();
             populateCardDropdowns();
+            populateCategoryDropdown();
             renderTransactions();
-            lucide.createIcons();
+            safeIcons();
         }
 
-        // 1. Render Summary Dashboard
+        // 1. Summary Dashboard & Upcoming Bills Widget
         function renderSummary() {
-            const totalLimit = cards.reduce((s, c) => s + Number(c.limit), 0);
-            const totalBalance = cards.reduce((s, c) => s + Number(c.balance), 0);
+            const totalLimit = cards.reduce((s, c) => s + Number(c.limit || 0), 0);
+            const totalBalance = cards.reduce((s, c) => s + Number(c.balance || 0), 0);
+            const totalCashback = cards.reduce((s, c) => s + getCardCashbackTotal(c.id), 0);
             const totalAvailable = Math.max(0, totalLimit - totalBalance);
             const utilPct = totalLimit > 0 ? Math.min(100, (totalBalance / totalLimit) * 100) : 0;
 
@@ -818,6 +996,7 @@
             document.getElementById('summaryCardCount').textContent = `Across ${cards.length} active card${cards.length === 1 ? '' : 's'}`;
             document.getElementById('summaryBalance').textContent = formatMoney(totalBalance);
             document.getElementById('summaryAvailable').textContent = `Available: ${formatMoney(totalAvailable)}`;
+            document.getElementById('summaryCashback').textContent = formatMoney(totalCashback);
 
             const utilRounded = Math.round(utilPct * 10) / 10;
             document.getElementById('summaryUtilization').textContent = `${utilRounded}%`;
@@ -829,9 +1008,9 @@
             badge.textContent = utilStyle.label;
             badge.className = `text-[11px] font-bold px-2 py-0.5 rounded-full ${utilStyle.badge}`;
 
-            // Upcoming bills (cards with balance > 0)
-            const upcomingCards = cards.filter(c => c.balance > 0);
-            const totalUpcoming = upcomingCards.reduce((s, c) => s + Number(c.balance), 0);
+            // ONLY cards with balance > 0 appear in upcoming bills
+            const upcomingCards = cards.filter(c => Number(c.balance || 0) > 0);
+            const totalUpcoming = upcomingCards.reduce((s, c) => s + Number(c.balance || 0), 0);
             document.getElementById('summaryUpcoming').textContent = formatMoney(totalUpcoming);
 
             if (upcomingCards.length > 0) {
@@ -844,27 +1023,30 @@
                 document.getElementById('summaryNextDue').textContent = 'All bills paid up!';
             }
 
-            // Upcoming Bills Sorted Summary Widget
             const listEl = document.getElementById('upcomingBillsList');
-            const widgetEl = document.getElementById('upcomingBillsWidget');
-            if (cards.length === 0) {
-                widgetEl.classList.add('hidden');
+            if (upcomingCards.length === 0) {
+                listEl.innerHTML = `
+                    <div class="col-span-full flex items-center justify-center gap-2 py-4 px-3 rounded-xl bg-emerald-50/70 border border-emerald-200/70 text-emerald-800 text-xs sm:text-sm font-medium">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                        <span>All bills paid up! Nothing due right now.</span>
+                    </div>
+                `;
             } else {
-                widgetEl.classList.remove('hidden');
-                const sortedAll = [...cards].sort((a, b) => getDaysUntilDue(a.dueDay, a.exactDueDate) - getDaysUntilDue(b.dueDay, b.exactDueDate));
-                listEl.innerHTML = sortedAll.map(card => {
+                const sortedUpcoming = [...upcomingCards].sort((a, b) => getDaysUntilDue(a.dueDay, a.exactDueDate) - getDaysUntilDue(b.dueDay, b.exactDueDate));
+                listEl.innerHTML = sortedUpcoming.map(card => {
                     const days = getDaysUntilDue(card.dueDay, card.exactDueDate);
                     const dueBadge = formatDueBadge(days);
                     const dateLabel = card.exactDueDate ? card.exactDueDate : `Day ${card.dueDay}`;
                     return `
                     <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
                         <div class="min-w-0">
-                            <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(card.name)} <span class="font-mono text-slate-400">••${escapeHtml(card.last4)}</span></p>
-                            <p class="text-[11px] text-slate-500 mt-0.5">Stmt: Day ${card.statementDay} · Due: ${escapeHtml(dateLabel)}</p>
+                            <p class="text-xs font-bold text-slate-900 truncate" style="margin:0;">${escapeHtml(card.name)} <span class="font-mono text-slate-400">••${escapeHtml(card.last4)}</span></p>
+                            <p class="text-[11px] font-semibold text-slate-700 mt-0.5" style="margin:2px 0 0;">${formatMoney(card.balance)} due</p>
+                            <p class="text-[10px] text-slate-500" style="margin:2px 0 0;">Stmt: Day ${card.statementDay} · Due: ${escapeHtml(dateLabel)}</p>
                         </div>
                         <div class="text-right shrink-0 flex flex-col items-end gap-1">
                             <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${dueBadge.cls}">${dueBadge.text}</span>
-                            <button onclick="openQuickDateModal('${card.id}')" class="text-[10px] font-semibold text-indigo-600 hover:underline">Edit Date</button>
+                            <button type="button" onclick="openQuickDateModal('${escapeHtml(card.id)}')" class="text-[10px] font-semibold text-indigo-600 hover:underline">Edit Date</button>
                         </div>
                     </div>
                     `;
@@ -872,7 +1054,7 @@
             }
         }
 
-        // 2. Render Cards Grid
+        // 2. Virtual Credit Cards Grid
         function renderCards() {
             const grid = document.getElementById('cardsGrid');
             const emptyState = document.getElementById('cardsEmptyState');
@@ -886,12 +1068,17 @@
 
             grid.innerHTML = cards.map(card => {
                 const theme = CARD_THEMES[card.theme] || CARD_THEMES.obsidian;
-                const utilPct = card.limit > 0 ? Math.min(100, (card.balance / card.limit) * 100) : 0;
+                const bal = Number(card.balance || 0);
+                const lim = Number(card.limit || 0);
+                const cb = getCardCashbackTotal(card.id);
+                const utilPct = lim > 0 ? Math.min(100, (bal / lim) * 100) : 0;
                 const utilRounded = Math.round(utilPct * 10) / 10;
                 const utilStyle = getUtilColors(utilRounded);
                 const daysDue = getDaysUntilDue(card.dueDay, card.exactDueDate);
-                const dueBadge = formatDueBadge(daysDue);
+                const dueBadge = bal > 0 ? formatDueBadge(daysDue) : { text: 'Paid Up', cls: 'bg-emerald-500/90 text-white' };
                 const dueText = card.exactDueDate ? card.exactDueDate : `Day ${card.dueDay}`;
+                const hasDue = bal > 0;
+
                 return `
                 <div class="flex flex-col bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                     <!-- Virtual Credit Card Visual -->
@@ -899,8 +1086,8 @@
                         <div class="card-shine absolute inset-0 pointer-events-none"></div>
                         <div class="relative flex items-start justify-between gap-2">
                             <div>
-                                <p class="text-[11px] font-semibold uppercase tracking-widest text-white/70">${escapeHtml(card.network)}</p>
-                                <h3 class="text-base sm:text-lg font-bold tracking-tight mt-0.5">${escapeHtml(card.name)}</h3>
+                                <p class="text-[11px] font-semibold uppercase tracking-widest text-white/70" style="margin:0;">${escapeHtml(card.network)}</p>
+                                <h3 class="text-base sm:text-lg font-bold tracking-tight mt-0.5" style="margin:2px 0 0;">${escapeHtml(card.name)}</h3>
                             </div>
                             <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${dueBadge.cls} shadow-sm whitespace-nowrap">
                                 ${dueBadge.text}
@@ -908,27 +1095,26 @@
                         </div>
 
                         <div class="relative my-3 flex items-center justify-between">
-                            <!-- Chip icon -->
-                            <div class="w-9 h-7 rounded-md bg-amber-200/80 border border-amber-100/60 flex items-center justify-center opacity-90">
-                                <div class="w-5 h-4 border border-amber-800/30 rounded-sm"></div>
+                            <div class="w-9 h-7 rounded-md bg-amber-200/80 border border-amber-100/60 flex items-center justify-center opacity-90" style="width:36px;height:28px;">
+                                <div class="w-5 h-4 border border-amber-800/30 rounded-sm" style="width:20px;height:16px;"></div>
                             </div>
-                            <p class="font-mono text-sm sm:text-base tracking-widest text-white/95">•••• •••• •••• ${escapeHtml(card.last4)}</p>
+                            <p class="font-mono text-sm sm:text-base tracking-widest text-white/95" style="margin:0;">•••• •••• •••• ${escapeHtml(card.last4)}</p>
                         </div>
 
                         <div class="relative flex items-end justify-between text-xs text-white/80">
                             <div>
-                                <p class="text-[10px] uppercase tracking-wider text-white/60">Balance Due</p>
-                                <p class="text-lg font-extrabold text-white leading-tight">${formatMoney(card.balance)}</p>
+                                <p class="text-[10px] uppercase tracking-wider text-white/60" style="margin:0;">Balance Due</p>
+                                <p class="text-lg font-extrabold text-white leading-tight" style="margin:0;">${formatMoney(bal)}</p>
                             </div>
                             <div class="text-right">
-                                <p class="text-[10px] uppercase tracking-wider text-white/60">Limit</p>
-                                <p class="font-semibold text-white">${formatMoney(card.limit)}</p>
+                                <p class="text-[10px] uppercase tracking-wider text-white/60" style="margin:0;">Limit</p>
+                                <p class="font-semibold text-white" style="margin:0;">${formatMoney(lim)}</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Card Details & Utilization -->
-                    <div class="p-4 flex-1 flex flex-col justify-between space-y-4">
+                    <!-- Card Details, Utilization & Cashback -->
+                    <div class="p-4 flex-1 flex flex-col justify-between space-y-3.5">
                         <div>
                             <div class="flex items-center justify-between text-xs mb-1.5">
                                 <span class="font-semibold text-slate-600">Utilization</span>
@@ -941,27 +1127,40 @@
                                 <span>Stmt: Day ${card.statementDay}</span>
                                 <span class="inline-flex items-center gap-1.5">
                                     <span>Due: ${escapeHtml(dueText)}</span>
-                                    <button onclick="openQuickDateModal('${card.id}')" class="text-indigo-600 hover:text-indigo-800 font-semibold inline-flex items-center gap-0.5" title="Edit bill & due date">
+                                    <button type="button" onclick="openQuickDateModal('${escapeHtml(card.id)}')" class="text-indigo-600 hover:text-indigo-800 font-semibold inline-flex items-center gap-0.5" title="Edit bill & due date">
                                         <i data-lucide="calendar-cog" class="w-3 h-3"></i> Edit
                                     </button>
                                 </span>
                             </div>
+                            <div class="flex items-center justify-between mt-2.5 px-2.5 py-1.5 rounded-lg bg-violet-50/80 border border-violet-100 text-[11px]">
+                                <span class="inline-flex items-center gap-1 font-semibold text-violet-700">
+                                    <i data-lucide="gift" class="w-3 h-3"></i> Cashback Earned
+                                </span>
+                                <span class="font-bold text-violet-800">${formatMoney(cb)}</span>
+                            </div>
                         </div>
 
                         <!-- Quick Actions -->
-                        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
-                            <button onclick="openTxnModal('expense', '${card.id}')" class="flex items-center justify-center gap-1.5 py-2 px-2 text-xs font-semibold rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
-                                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Expense
+                        <div class="grid grid-cols-2 gap-1.5 pt-2 border-t border-slate-100">
+                            <button type="button" onclick="openTxnModal('expense', '${escapeHtml(card.id)}')" class="flex items-center justify-center gap-1 py-2 px-1.5 text-[11px] font-semibold rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
+                                <i data-lucide="plus" class="w-3 h-3"></i> Expense
                             </button>
-                            <button onclick="openTxnModal('payment', '${card.id}')" class="flex items-center justify-center gap-1.5 py-2 px-2 text-xs font-semibold rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition">
-                                <i data-lucide="check" class="w-3.5 h-3.5"></i> Pay Bill
+                            <button type="button" onclick="openTxnModal('payment', '${escapeHtml(card.id)}')" class="flex items-center justify-center gap-1 py-2 px-1.5 text-[11px] font-semibold rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition">
+                                <i data-lucide="check" class="w-3 h-3"></i> Pay Bill
+                            </button>
+                            <button type="button" onclick="openTxnModal('cashback', '${escapeHtml(card.id)}')" class="flex items-center justify-center gap-1 py-2 px-1.5 text-[11px] font-semibold rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 transition">
+                                <i data-lucide="gift" class="w-3 h-3"></i> + Cashback
+                            </button>
+                            <button type="button" onclick="clearCardDues('${escapeHtml(card.id)}')" ${hasDue ? '' : 'disabled'} title="${hasDue ? 'Record full payment for exact current balance' : 'No dues to clear'}"
+                                class="flex items-center justify-center gap-1 py-2 px-1.5 text-[11px] font-semibold rounded-xl transition ${hasDue ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">
+                                <i data-lucide="badge-check" class="w-3 h-3"></i> Clear Dues
                             </button>
                         </div>
-                        <div class="flex items-center justify-end gap-3 -mt-2 text-xs font-semibold">
-                            <button onclick="openCardModal('${card.id}')" class="text-slate-500 hover:text-indigo-600 inline-flex items-center gap-1 transition">
+                        <div class="flex items-center justify-end gap-3 -mt-1.5 text-xs font-semibold">
+                            <button type="button" onclick="openCardModal('${escapeHtml(card.id)}')" class="text-slate-500 hover:text-indigo-600 inline-flex items-center gap-1 transition">
                                 <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit
                             </button>
-                            <button onclick="confirmDeleteCard('${card.id}')" class="text-slate-500 hover:text-rose-600 inline-flex items-center gap-1 transition">
+                            <button type="button" onclick="confirmDeleteCard('${escapeHtml(card.id)}')" class="text-slate-500 hover:text-rose-600 inline-flex items-center gap-1 transition">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
                             </button>
                         </div>
@@ -971,19 +1170,91 @@
             }).join('');
         }
 
-        // Populate Card Dropdowns (Filter & Txn Modal)
+        // One-click Clear Dues for a card
+        function clearCardDues(cardId) {
+            const card = cards.find(c => c.id === cardId);
+            if (!card) return;
+            const dueAmount = Math.round(Number(card.balance || 0) * 100) / 100;
+            if (dueAmount <= 0) {
+                showToast('No dues remaining on this card.');
+                return;
+            }
+            card.balance = 0;
+            transactions.push({
+                id: 'txn_' + Date.now(),
+                cardId: card.id,
+                type: 'payment',
+                description: `Full Bill Payment (${card.name})`,
+                category: 'Bill Payment',
+                amount: dueAmount,
+                date: getTodayStr()
+            });
+            persistData();
+            renderAll();
+            showToast(`Cleared ${formatMoney(dueAmount)} on ${card.name}!`);
+        }
+
         function populateCardDropdowns() {
             const filterSel = document.getElementById('filterCard');
             const prevFilter = filterSel.value;
             filterSel.innerHTML = `<option value="all">All Cards</option>` +
-                cards.map(c => `<option value="${c.id}">${escapeHtml(c.name)} (••${c.last4})</option>`).join('');
+                cards.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (••${escapeHtml(c.last4)})</option>`).join('');
             if ([...filterSel.options].some(o => o.value === prevFilter)) filterSel.value = prevFilter;
 
             const txnSel = document.getElementById('txnCardId');
-            txnSel.innerHTML = cards.map(c => `<option value="${c.id}">${escapeHtml(c.name)} (••${c.last4})</option>`).join('');
+            txnSel.innerHTML = cards.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (••${escapeHtml(c.last4)})</option>`).join('');
         }
 
-        // 3. Render Transactions Table
+        function populateCategoryDropdown(selectedVal = null) {
+            const sel = document.getElementById('txnCategory');
+            if (!sel) return;
+            const allCats = [...DEFAULT_CATEGORIES, ...customCategories.filter(c => !DEFAULT_CATEGORIES.includes(c))];
+            const current = selectedVal || sel.value || 'Dining';
+            sel.innerHTML = allCats.map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('') +
+                `<option value="__ADD_CUSTOM__">+ Custom Category...</option>`;
+            if (allCats.includes(current)) {
+                sel.value = current;
+            } else if (selectedVal) {
+                sel.innerHTML = `<option value="${escapeHtml(selectedVal)}">${escapeHtml(selectedVal)}</option>` + sel.innerHTML;
+                sel.value = selectedVal;
+            }
+        }
+
+        function handleCategorySelectChange(val) {
+            const wrap = document.getElementById('customCategoryWrap');
+            const input = document.getElementById('customCategoryInput');
+            if (val === '__ADD_CUSTOM__') {
+                wrap.classList.remove('hidden');
+                input.focus();
+            } else {
+                wrap.classList.add('hidden');
+            }
+        }
+
+        function addCustomCategory() {
+            const input = document.getElementById('customCategoryInput');
+            const name = input.value.trim();
+            if (!name) {
+                showToast('Please enter a category name.');
+                return;
+            }
+            if (!DEFAULT_CATEGORIES.includes(name) && !customCategories.includes(name)) {
+                customCategories.push(name);
+                persistData();
+            }
+            input.value = '';
+            document.getElementById('customCategoryWrap').classList.add('hidden');
+            populateCategoryDropdown(name);
+            showToast(`Category "${name}" added!`);
+        }
+
+        function parseSafeDateMs(dateStr) {
+            if (!dateStr) return 0;
+            const t = new Date(dateStr).getTime();
+            return isNaN(t) ? 0 : t;
+        }
+
+        // 3. Transactions & Payment Log
         function renderTransactions() {
             const cardFilter = document.getElementById('filterCard').value;
             const typeFilter = document.getElementById('filterType').value;
@@ -991,7 +1262,8 @@
             const emptyState = document.getElementById('txnsEmptyState');
 
             const filtered = [...transactions]
-                .sort((a, b) => new Date(b.date) - new Date(a.date))
+                .filter(t => t && typeof t === 'object')
+                .sort((a, b) => parseSafeDateMs(b.date) - parseSafeDateMs(a.date))
                 .filter(t => cardFilter === 'all' || t.cardId === cardFilter)
                 .filter(t => typeFilter === 'all' || t.type === typeFilter);
 
@@ -1004,31 +1276,35 @@
 
             tbody.innerHTML = filtered.map(t => {
                 const card = cards.find(c => c.id === t.cardId);
-                const cardLabel = card ? `${escapeHtml(card.name)} ••${card.last4}` : 'Deleted Card';
+                const cardLabel = card ? `${escapeHtml(card.name)} ••${escapeHtml(card.last4)}` : 'Deleted / Unlinked Card';
                 const isPayment = t.type === 'payment';
-                const amountCls = isPayment ? 'text-emerald-600' : 'text-slate-900';
+                const isCashback = t.type === 'cashback';
+                const amountCls = isPayment ? 'text-emerald-600' : (isCashback ? 'text-violet-700' : 'text-slate-900');
                 const amountPrefix = isPayment ? '−' : '+';
                 const catBadge = isPayment
                     ? 'bg-emerald-50 text-emerald-700 border-emerald-200/60'
-                    : 'bg-slate-100 text-slate-700 border-slate-200/60';
+                    : (isCashback
+                        ? 'bg-violet-50 text-violet-700 border-violet-200/60'
+                        : 'bg-slate-100 text-slate-700 border-slate-200/60');
+                const catLabel = isPayment ? 'Bill Payment' : (isCashback ? 'Cashback' : (t.category || 'Other'));
 
                 return `
                 <tr class="hover:bg-slate-50/70 transition">
-                    <td class="px-5 py-3.5 whitespace-nowrap text-xs font-medium text-slate-500">${escapeHtml(t.date)}</td>
-                    <td class="px-5 py-3.5 font-semibold text-slate-900">${escapeHtml(t.description)}</td>
+                    <td class="px-5 py-3.5 whitespace-nowrap text-xs font-medium text-slate-500">${escapeHtml(t.date || '—')}</td>
+                    <td class="px-5 py-3.5 font-semibold text-slate-900">${escapeHtml(t.description || 'Transaction')}</td>
                     <td class="px-5 py-3.5 whitespace-nowrap text-xs text-slate-600">${cardLabel}</td>
                     <td class="px-5 py-3.5 whitespace-nowrap">
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${catBadge}">
-                            ${escapeHtml(isPayment ? 'Bill Payment' : t.category)}
+                            ${escapeHtml(catLabel)}
                         </span>
                     </td>
                     <td class="px-5 py-3.5 whitespace-nowrap text-right font-bold ${amountCls}">${amountPrefix}${formatMoney(t.amount)}</td>
                     <td class="px-5 py-3.5 whitespace-nowrap text-right">
                         <div class="inline-flex items-center gap-1">
-                            <button onclick="openEditTxnModal('${t.id}')" title="Edit record" class="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition">
+                            <button type="button" onclick="openEditTxnModal('${escapeHtml(t.id)}')" title="Edit record" class="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition">
                                 <i data-lucide="pencil" class="w-4 h-4"></i>
                             </button>
-                            <button onclick="deleteTxn('${t.id}')" title="Delete entry & revert balance" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition">
+                            <button type="button" onclick="deleteTxn('${escapeHtml(t.id)}')" title="Delete entry" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition">
                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
                             </button>
                         </div>
@@ -1037,10 +1313,9 @@
                 `;
             }).join('');
 
-            lucide.createIcons();
+            safeIcons();
         }
 
-        // Theme Picker inside Card Modal
         function renderThemePicker() {
             const container = document.getElementById('themePicker');
             const selected = document.getElementById('cardTheme').value;
@@ -1056,7 +1331,7 @@
             renderThemePicker();
         }
 
-        // Card Modal Open / Close / Save
+        // Card Modal Handlers
         function openCardModal(editId = null) {
             const modal = document.getElementById('cardModal');
             const title = document.getElementById('cardModalTitle');
@@ -1072,6 +1347,7 @@
                 document.getElementById('cardNetwork').value = c.network;
                 document.getElementById('cardLimit').value = c.limit;
                 document.getElementById('cardBalance').value = c.balance;
+                document.getElementById('cardCashback').value = c.cashback || 0;
                 document.getElementById('cardStatementDay').value = c.statementDay;
                 document.getElementById('cardDueDay').value = c.dueDay;
                 document.getElementById('cardExactDueDate').value = c.exactDueDate || '';
@@ -1079,6 +1355,7 @@
             } else {
                 title.textContent = 'Add Credit Card';
                 document.getElementById('cardId').value = '';
+                document.getElementById('cardCashback').value = 0;
                 document.getElementById('cardExactDueDate').value = '';
                 document.getElementById('cardTheme').value = 'obsidian';
             }
@@ -1103,6 +1380,7 @@
                 network: document.getElementById('cardNetwork').value,
                 limit: parseFloat(document.getElementById('cardLimit').value) || 0,
                 balance: parseFloat(document.getElementById('cardBalance').value) || 0,
+                cashback: parseFloat(document.getElementById('cardCashback').value) || 0,
                 statementDay: parseInt(document.getElementById('cardStatementDay').value, 10) || 1,
                 dueDay: parseInt(document.getElementById('cardDueDay').value, 10) || 15,
                 exactDueDate: document.getElementById('cardExactDueDate').value || '',
@@ -1118,12 +1396,12 @@
                 showToast('New card added!');
             }
 
+            closeCardModal();
             persistData();
             renderAll();
-            closeCardModal();
         }
 
-        // Transaction Modal Open / Close / Save
+        // Transaction Modal Handlers
         function openTxnModal(type = 'expense', preselectedCardId = null) {
             if (cards.length === 0) {
                 showToast('Please add a credit card first.');
@@ -1132,7 +1410,9 @@
             }
             document.getElementById('txnForm').reset();
             document.getElementById('txnEditId').value = '';
+            document.getElementById('customCategoryWrap').classList.add('hidden');
             populateCardDropdowns();
+            populateCategoryDropdown('Dining');
             setTxnType(type);
             document.getElementById('txnDate').value = getTodayStr();
             if (preselectedCardId) {
@@ -1147,6 +1427,7 @@
             const txn = transactions.find(t => t.id === txnId);
             if (!txn) return;
             document.getElementById('txnForm').reset();
+            document.getElementById('customCategoryWrap').classList.add('hidden');
             populateCardDropdowns();
             document.getElementById('txnEditId').value = txn.id;
             setTxnType(txn.type, true);
@@ -1155,7 +1436,7 @@
             document.getElementById('txnAmount').value = txn.amount;
             document.getElementById('txnDate').value = txn.date;
             if (txn.type === 'expense') {
-                document.getElementById('txnCategory').value = txn.category || 'Other';
+                populateCategoryDropdown(txn.category || 'Other');
             }
             const modal = document.getElementById('txnModal');
             modal.classList.remove('hidden');
@@ -1166,30 +1447,41 @@
             const modal = document.getElementById('txnModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+            const wrap = document.getElementById('customCategoryWrap');
+            if (wrap) wrap.classList.add('hidden');
         }
 
         function setTxnType(type, isEditing = false) {
             document.getElementById('txnType').value = type;
             const btnExp = document.getElementById('btnTypeExpense');
             const btnPay = document.getElementById('btnTypePayment');
+            const btnCb = document.getElementById('btnTypeCashback');
             const catWrap = document.getElementById('categoryWrapper');
             const submitBtn = document.getElementById('txnSubmitBtn');
             const title = document.getElementById('txnModalTitle');
 
+            btnExp.className = 'py-2 text-xs font-bold rounded-lg transition text-slate-600';
+            btnPay.className = 'py-2 text-xs font-bold rounded-lg transition text-slate-600';
+            btnCb.className = 'py-2 text-xs font-bold rounded-lg transition text-slate-600';
+
             if (type === 'expense') {
                 title.textContent = isEditing ? 'Edit Expense' : 'Add Expense';
                 btnExp.className = 'py-2 text-xs font-bold rounded-lg transition bg-white text-rose-600 shadow-sm';
-                btnPay.className = 'py-2 text-xs font-bold rounded-lg transition text-slate-600';
                 catWrap.classList.remove('hidden');
                 submitBtn.textContent = isEditing ? 'Update Expense' : 'Save Expense';
                 submitBtn.className = 'px-5 py-2 text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white rounded-xl shadow-sm transition';
-            } else {
+            } else if (type === 'payment') {
                 title.textContent = isEditing ? 'Edit Bill Payment' : 'Record Bill Payment';
                 btnPay.className = 'py-2 text-xs font-bold rounded-lg transition bg-white text-emerald-600 shadow-sm';
-                btnExp.className = 'py-2 text-xs font-bold rounded-lg transition text-slate-600';
                 catWrap.classList.add('hidden');
                 submitBtn.textContent = isEditing ? 'Update Payment' : 'Record Payment';
                 submitBtn.className = 'px-5 py-2 text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-sm transition';
+            } else {
+                title.textContent = isEditing ? 'Edit Cashback' : 'Add Cashback';
+                btnCb.className = 'py-2 text-xs font-bold rounded-lg transition bg-white text-violet-700 shadow-sm';
+                catWrap.classList.add('hidden');
+                submitBtn.textContent = isEditing ? 'Update Cashback' : 'Save Cashback';
+                submitBtn.className = 'px-5 py-2 text-sm font-semibold bg-violet-600 hover:bg-violet-700 text-white rounded-xl shadow-sm transition';
             }
         }
 
@@ -1200,47 +1492,65 @@
             const cardId = document.getElementById('txnCardId').value;
             const amount = parseFloat(document.getElementById('txnAmount').value) || 0;
             const description = document.getElementById('txnDesc').value.trim();
-            const date = document.getElementById('txnDate').value;
-            const category = type === 'payment' ? 'Bill Payment' : document.getElementById('txnCategory').value;
+            const date = document.getElementById('txnDate').value || getTodayStr();
+
+            let category = 'Bill Payment';
+            if (type === 'cashback') {
+                category = 'Cashback';
+            } else if (type === 'expense') {
+                const selectedCat = document.getElementById('txnCategory').value;
+                if (selectedCat === '__ADD_CUSTOM__') {
+                    const typed = document.getElementById('customCategoryInput').value.trim();
+                    category = typed || 'Other';
+                    if (typed && !DEFAULT_CATEGORIES.includes(typed) && !customCategories.includes(typed)) {
+                        customCategories.push(typed);
+                    }
+                } else {
+                    category = selectedCat || 'Other';
+                }
+            }
 
             const card = cards.find(c => c.id === cardId);
-            if (!card) return;
-
-            if (editId) {
-                const idx = transactions.findIndex(t => t.id === editId);
-                if (idx === -1) return;
-                const oldTxn = transactions[idx];
-                const oldCard = cards.find(c => c.id === oldTxn.cardId);
-
-                // Revert old balance impact
-                if (oldCard) {
-                    if (oldTxn.type === 'expense') {
-                        oldCard.balance = Math.max(0, Math.round((oldCard.balance - oldTxn.amount) * 100) / 100);
-                    } else {
-                        oldCard.balance = Math.round((oldCard.balance + oldTxn.amount) * 100) / 100;
-                    }
-                }
-
-                // Apply new balance impact
-                if (type === 'expense') {
-                    card.balance = Math.round((card.balance + amount) * 100) / 100;
-                } else {
-                    card.balance = Math.max(0, Math.round((card.balance - amount) * 100) / 100);
-                }
-
-                transactions[idx] = { ...oldTxn, cardId, type, description, category, amount, date };
-                persistData();
-                renderAll();
+            if (!card) {
                 closeTxnModal();
-                showToast('Record updated & balance recalculated');
+                showToast('Selected card not found.');
                 return;
             }
 
-            // Update card balance for new record
+            if (editId) {
+                const idx = transactions.findIndex(t => t.id === editId);
+                if (idx !== -1) {
+                    const oldTxn = transactions[idx];
+                    const oldCard = cards.find(c => c.id === oldTxn.cardId);
+
+                    // Only expense and payment affect utilized card balance; cashback never changes balance
+                    if (oldCard) {
+                        if (oldTxn.type === 'expense') {
+                            oldCard.balance = Math.max(0, Math.round((Number(oldCard.balance || 0) - Number(oldTxn.amount || 0)) * 100) / 100);
+                        } else if (oldTxn.type === 'payment') {
+                            oldCard.balance = Math.round((Number(oldCard.balance || 0) + Number(oldTxn.amount || 0)) * 100) / 100;
+                        }
+                    }
+
+                    if (type === 'expense') {
+                        card.balance = Math.round((Number(card.balance || 0) + amount) * 100) / 100;
+                    } else if (type === 'payment') {
+                        card.balance = Math.max(0, Math.round((Number(card.balance || 0) - amount) * 100) / 100);
+                    }
+
+                    transactions[idx] = { ...oldTxn, cardId, type, description, category, amount, date };
+                }
+                closeTxnModal();
+                persistData();
+                renderAll();
+                showToast(type === 'cashback' ? 'Cashback record updated!' : 'Record updated & balance recalculated');
+                return;
+            }
+
             if (type === 'expense') {
-                card.balance = Math.round((card.balance + amount) * 100) / 100;
-            } else {
-                card.balance = Math.max(0, Math.round((card.balance - amount) * 100) / 100);
+                card.balance = Math.round((Number(card.balance || 0) + amount) * 100) / 100;
+            } else if (type === 'payment') {
+                card.balance = Math.max(0, Math.round((Number(card.balance || 0) - amount) * 100) / 100);
             }
 
             transactions.push({
@@ -1253,10 +1563,10 @@
                 date
             });
 
+            closeTxnModal();
             persistData();
             renderAll();
-            closeTxnModal();
-            showToast(type === 'expense' ? 'Expense added & balance updated' : 'Payment recorded & balance reduced');
+            showToast(type === 'expense' ? 'Expense added & balance updated' : (type === 'payment' ? 'Payment recorded & balance reduced' : 'Cashback record added!'));
         }
 
         function deleteTxn(id) {
@@ -1265,19 +1575,19 @@
             const txn = transactions[idx];
             const card = cards.find(c => c.id === txn.cardId);
 
-            // Revert balance impact
+            // Revert balance impact only for expense/payment; cashback never affects balance
             if (card) {
                 if (txn.type === 'expense') {
-                    card.balance = Math.max(0, Math.round((card.balance - txn.amount) * 100) / 100);
-                } else {
-                    card.balance = Math.round((card.balance + txn.amount) * 100) / 100;
+                    card.balance = Math.max(0, Math.round((Number(card.balance || 0) - Number(txn.amount || 0)) * 100) / 100);
+                } else if (txn.type === 'payment') {
+                    card.balance = Math.round((Number(card.balance || 0) + Number(txn.amount || 0)) * 100) / 100;
                 }
             }
 
             transactions.splice(idx, 1);
             persistData();
             renderAll();
-            showToast('Entry deleted & balance reverted');
+            showToast(txn.type === 'cashback' ? 'Cashback record deleted' : 'Entry deleted & balance reverted');
         }
 
         // Confirmation Modal Handlers
@@ -1329,7 +1639,7 @@
             openConfirmModal('deleteCard', cardId);
         }
 
-        // Quick Edit Bill & Due Date Handlers
+        // Quick Edit Bill & Due Date Modal
         function openQuickDateModal(cardId) {
             const c = cards.find(x => x.id === cardId);
             if (!c) return;
@@ -1357,13 +1667,13 @@
             c.statementDay = parseInt(document.getElementById('quickStatementDay').value, 10) || c.statementDay;
             c.dueDay = parseInt(document.getElementById('quickDueDay').value, 10) || c.dueDay;
             c.exactDueDate = document.getElementById('quickExactDueDate').value || '';
+            closeQuickDateModal();
             persistData();
             renderAll();
-            closeQuickDateModal();
             showToast('Bill & due dates updated');
         }
 
-        // Gmail Expense Importer / Sync Panel Logic
+        // Gmail Expense Importer / Sync Panel
         function openGmailModal() {
             document.getElementById('gmailClientIdInput').value = gmailClientId;
             document.getElementById('gmailOAuthStatus').textContent = gmailClientId
@@ -1373,7 +1683,7 @@
             const modal = document.getElementById('gmailModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            lucide.createIcons();
+            safeIcons();
         }
 
         function closeGmailModal() {
@@ -1417,7 +1727,7 @@
                 showToast('Add a Gmail Client ID first');
                 return;
             }
-            statusEl.textContent = 'OAuth Client ID detected. Because live Google OAuth requires an authorized web origin, loading simulated recent alerts for review—or paste any bank email in the Parser tab.';
+            statusEl.textContent = 'OAuth Client ID detected. Loading simulated recent alerts for review—or paste any bank email in the Parser tab.';
             loadSampleGmailAlerts();
         }
 
@@ -1425,20 +1735,16 @@
             const text = rawText.trim();
             if (!text) return null;
 
-            // Detect transaction type
             const isPayment = /\b(received|credited|payment|refund|reversed|thank you for your payment)\b/i.test(text);
             const type = isPayment ? 'payment' : 'expense';
 
-            // Extract amount (₹, Rs., INR, $, USD)
             const amtMatch = text.match(/(?:Rs\.?|INR|₹|\$|USD)\s*([\d,]+(?:\.\d{1,2})?)/i);
             const amount = amtMatch ? parseFloat(amtMatch[1].replace(/,/g, '')) : 0;
 
-            // Extract card last 4 digits
             const last4Match = text.match(/(?:ending(?:\s+in|\s+with)?|x{2,}|\*{2,}|card\s*(?:no\.?|number)?\s*)\s*(\d{4})\b/i);
             const last4 = last4Match ? last4Match[1] : '';
             const matchedCard = cards.find(c => c.last4 === last4) || cards[0] || null;
 
-            // Extract date (DD-MM-YYYY, DD/MM/YYYY, YYYY-MM-DD)
             let date = getTodayStr();
             const dmyMatch = text.match(/\b(\d{2})[-\/](\d{2})[-\/](\d{4})\b/);
             const ymdMatch = text.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
@@ -1448,14 +1754,12 @@
                 date = `${dmyMatch[3]}-${dmyMatch[2]}-${dmyMatch[1]}`;
             }
 
-            // Extract merchant / description
             let description = isPayment ? 'Credit Card Bill Payment' : 'Card Transaction';
             const merchMatch = text.match(/\b(?:at|to|towards)\s+([A-Za-z0-9 &*._'-]{2,40}?)(?:\s+on\b|\s+via\b|[.,]|$)/i);
             if (merchMatch && merchMatch[1]) {
                 description = merchMatch[1].trim();
             }
 
-            // Auto-categorize
             let category = isPayment ? 'Bill Payment' : 'Other';
             if (!isPayment) {
                 if (/swiggy|zomato|starbucks|mcdonald|restaurant|cafe|food/i.test(description)) category = 'Dining';
@@ -1528,7 +1832,7 @@
 
             listEl.innerHTML = importQueue.map((item, idx) => {
                 const dup = isDuplicateTxn(item);
-                const cardOpts = cards.map(c => `<option value="${c.id}" ${c.id === item.cardId ? 'selected' : ''}>${escapeHtml(c.name)} (••${c.last4})</option>`).join('');
+                const cardOpts = cards.map(c => `<option value="${escapeHtml(c.id)}" ${c.id === item.cardId ? 'selected' : ''}>${escapeHtml(c.name)} (••${escapeHtml(c.last4)})</option>`).join('');
                 return `
                 <div class="p-3.5 rounded-xl border ${dup ? 'border-amber-300 bg-amber-50/50' : 'border-slate-200 bg-slate-50/60'} space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
@@ -1536,7 +1840,7 @@
                             <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${item.type === 'payment' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${item.type}</span>
                             ${dup ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">Possible Duplicate</span>' : ''}
                         </div>
-                        <button onclick="dismissImportItem(${idx})" class="text-xs font-semibold text-slate-400 hover:text-rose-600 inline-flex items-center gap-1">
+                        <button type="button" onclick="dismissImportItem(${idx})" class="text-xs font-semibold text-slate-400 hover:text-rose-600 inline-flex items-center gap-1">
                             <i data-lucide="x" class="w-3.5 h-3.5"></i> Dismiss
                         </button>
                     </div>
@@ -1549,7 +1853,7 @@
                 </div>
                 `;
             }).join('');
-            lucide.createIcons();
+            safeIcons();
         }
 
         function updateImportItem(idx, field, value) {
@@ -1573,9 +1877,9 @@
                 const card = cards.find(c => c.id === item.cardId) || cards[0];
                 if (!card || !item.amount) return;
                 if (item.type === 'expense') {
-                    card.balance = Math.round((card.balance + item.amount) * 100) / 100;
+                    card.balance = Math.round((Number(card.balance || 0) + item.amount) * 100) / 100;
                 } else {
-                    card.balance = Math.max(0, Math.round((card.balance - item.amount) * 100) / 100);
+                    card.balance = Math.max(0, Math.round((Number(card.balance || 0) - item.amount) * 100) / 100);
                 }
                 transactions.push({
                     id: 'txn_' + Date.now() + '_' + saved,
@@ -1589,9 +1893,9 @@
                 saved++;
             });
             importQueue = [];
+            closeGmailModal();
             persistData();
             renderAll();
-            closeGmailModal();
             showToast(`${saved} transaction${saved === 1 ? '' : 's'} imported!`);
         }
 
@@ -1633,6 +1937,7 @@
                 exportedAt: new Date().toISOString(),
                 cards,
                 transactions,
+                customCategories,
                 currency,
                 gmailClientId
             };
@@ -1648,7 +1953,6 @@
             showToast('Backup exported successfully!');
         }
 
-        // Trigger Import File Picker
         function triggerImportBackup() {
             const input = document.getElementById('importBackupInput');
             if (input) {
@@ -1657,7 +1961,6 @@
             }
         }
 
-        // Handle Import Backup (JSON)
         function handleImportBackup(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
@@ -1671,6 +1974,9 @@
                     }
                     cards = data.cards;
                     transactions = data.transactions;
+                    if (Array.isArray(data.customCategories)) {
+                        customCategories = data.customCategories;
+                    }
                     if (data.currency && CURRENCIES[data.currency]) {
                         currency = data.currency;
                         document.getElementById('currencySelect').value = currency;
@@ -1690,7 +1996,6 @@
             reader.readAsText(file);
         }
 
-        // Toast Helper
         let toastTimer = null;
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -1704,7 +2009,6 @@
             }, 2800);
         }
 
-        // XSS Helper
         function escapeHtml(str) {
             return String(str)
                 .replace(/&/g, '&amp;')
@@ -1714,12 +2018,10 @@
                 .replace(/'/g, '&#039;');
         }
 
-        // Start App
         window.addEventListener('DOMContentLoaded', () => {
             registerPWAManifest();
             init();
 
-            // Close modals when clicking the backdrop overlay
             const modalClosers = {
                 cardModal: closeCardModal,
                 txnModal: closeTxnModal,
@@ -1736,7 +2038,6 @@
                 }
             });
 
-            // Close any open modal on Escape key
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     Object.values(modalClosers).forEach(closeFn => closeFn());
